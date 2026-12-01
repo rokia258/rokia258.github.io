@@ -440,6 +440,14 @@ function heatStory(s, el) {
 
 /* open first tab of each project; honour #project links */
 projects.forEach(p => { if ((p.sections || []).filter(usable).length) openTab(p.id, 0); });
+/* every link that leaves the site opens in a new tab */
+{
+  const mark = root => root.querySelectorAll?.('a[href^="http"]').forEach(a => {
+    if (a.host !== location.host) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  });
+  mark(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches?.('a[href^="http"]')) mark(n.parentNode); else mark(n); } }))).observe(document.body, { childList: true, subtree: true });
+}
 /* re-land on #section links once charts above have loaded and changed the page height */
 const reland = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && !t.closest(".proj .panel")) t.scrollIntoView({ behavior: "instant", block: "start" }); };
 if (location.hash.length > 1) { addEventListener("load", () => setTimeout(reland, 150)); Promise.resolve(DATA).finally(() => setTimeout(reland, 300)); }
