@@ -396,4 +396,7 @@ function heatStory(s, el) {
 
 /* open first tab of each project; honour #project links */
 projects.forEach(p => { if ((p.sections || []).filter(usable).length) openTab(p.id, 0); });
+/* re-land on #section links once charts above have loaded and changed the page height */
+const reland = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && !t.closest(".proj .panel")) t.scrollIntoView({ behavior: "instant", block: "start" }); };
+if (location.hash.length > 1) { addEventListener("load", () => setTimeout(reland, 150)); Promise.resolve(DATA).finally(() => setTimeout(reland, 300)); }
 }
