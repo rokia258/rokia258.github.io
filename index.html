@@ -56,9 +56,10 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 .skills li{display:flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:14px;font-weight:500;line-height:1.25}
 .hero p{max-width:34em;margin:0;font-size:17px}
 .links{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(31,107,255,.14);color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--grad);color:#000;font:600 15px/1 inherit;text-decoration:none;cursor:pointer}
 .btn.solid{background:var(--grad);border-color:transparent;color:#000}
-.btn:hover{background:var(--grad);border-color:transparent;color:#000}
+.btn:hover,.dl a:hover,.pg button:hover:not(:disabled),.sheettabs button:hover,.seg button:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
 .chips li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
 .cover{position:relative;background:radial-gradient(120% 90% at 62% 45%,#0c2a66 0%,#071433 45%,#040508 100%);color:#fff;overflow:hidden;min-height:360px;border-left:1px solid var(--line)}
@@ -90,8 +91,8 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 .panel{min-height:200px}
 .dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
 .dl strong{margin-right:6px}
-.dl a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--card)}
-.dl a:hover{border-color:var(--ver)}
+.dl a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;background:var(--grad);color:#000;font-weight:600}
+
 .msg{padding:28px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
 
 /* story */
@@ -101,8 +102,8 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 .steps button[aria-current=step]{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:inset 3px 0 0 var(--cyan)}
 .cap{font-size:15px;margin:14px 0}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
-.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 14px/1 inherit;cursor:pointer}
+.seg{display:inline-flex;border:1px solid rgba(0,212,255,.45);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--cyan);font:600 14px/1 inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--grad);color:#000}
 select{min-height:44px;font:16px inherit;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:480px}
@@ -131,7 +132,7 @@ select{min-height:44px;font:16px inherit;padding:0 12px;border-radius:10px;borde
 
 /* data table */
 .sheettabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.sheettabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+.sheettabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(0,212,255,.45);background:rgba(31,107,255,.12);color:var(--cyan);font:600 14px/1 inherit;cursor:pointer}
 .sheettabs button[aria-pressed=true]{background:var(--grad);color:#000;border-color:transparent}
 .tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 .tbar input{min-height:44px;font:16px inherit;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;max-width:360px}
@@ -145,7 +146,7 @@ table.data td{padding:8px 12px;border-bottom:1px solid var(--line);white-space:n
 table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums}
 table.data tr:hover td{background:var(--soft)}
 .pg{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}
-.pg button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:600 14px inherit}
+.pg button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--grad);color:#000;cursor:pointer;font:600 14px inherit}
 .pg button:disabled{opacity:.4;cursor:default}
 
 /* notebook */
@@ -267,7 +268,7 @@ figure{margin:0}figure img{max-width:100%;border-radius:12px;border:1px solid va
 
 <footer class="foot"><div class="wrap"><span id="footnote"></span><a href="#top">Back to top ↑</a></div></footer>
 
-<script src="projects.js?v=202611302103"></script>
-<script src="app.js?v=202611302103"></script>
+<script src="projects.js?v=20261130210401"></script>
+<script src="app.js?v=20261130210401"></script>
 </body>
 </html>
