@@ -55,6 +55,7 @@ window.SITE = {
       { name: "Sentiment analysis", about: "Measuring whether text like reviews or posts is positive, negative or neutral." },
       { name: "SQL", about: "Querying, joining, filtering and aggregating data in relational databases." },
       { name: "Statistics", about: "Summarizing data and testing whether results are significant, not just chance." },
+      { name: "Swift", about: "Apple's programming language for Mac and iOS apps; Ensemble is written in Swift and SwiftUI." },
       { name: "Tableau", about: "Building interactive dashboards and data stories, like the capstone below." },
       { name: "Terminal Commands", about: "Working from the command line to run scripts, manage files and use Git." },
       { name: "Web scraping", about: "Collecting data from websites with code, following ethical scraping practices." },
