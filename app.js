@@ -30,7 +30,7 @@ const contactHTML = [
   P.email && ["Email", `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>`, P.email],
   P.phone && ["Phone", `<a href="tel:${esc(tel)}">${esc(P.phone)}</a>`, P.phone],
   P.location && ["Location", `<span>${esc(P.location)}</span>`, P.location],
-].filter(Boolean).map(([k, v, raw]) => `<dt>${k}</dt><dd>${v}<button type="button" class="copy" data-copy="${esc(raw)}" aria-label="Copy ${k.toLowerCase()}">${COPYICON}<span>Copy</span></button></dd>`).join("");
+].filter(Boolean).map(([k, v, raw]) => `<dt>${k}</dt><dd>${v}<button type="button" class="copybtn" data-copy="${esc(raw)}" aria-label="Copy ${k.toLowerCase()}">${COPYICON}<span>Copy</span></button></dd>`).join("");
 $("#contact").innerHTML = contactHTML;
 $("#contactdlg-list").innerHTML = contactHTML;
 async function copyText(t) {
@@ -40,7 +40,7 @@ async function copyText(t) {
   }
 }
 document.addEventListener("click", async e => {
-  const b = e.target.closest(".copy"); if (!b) return;
+  const b = e.target.closest(".copybtn"); if (!b) return;
   const ok = await copyText(b.dataset.copy), lab = b.querySelector("span");
   lab.textContent = ok ? "Copied!" : "Press and hold to copy"; b.classList.toggle("done", ok);
   clearTimeout(b._t); b._t = setTimeout(() => { lab.textContent = "Copy"; b.classList.remove("done"); }, 1600);
