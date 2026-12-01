@@ -31,7 +31,7 @@ $("#contact").innerHTML = [
   P.location && ["Location", esc(P.location)],
 ].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
 const links = [P.resume && ["Résumé", P.resume], P.linkedin && ["LinkedIn", P.linkedin], P.github && ["GitHub", P.github]].filter(Boolean);
-$("#links").innerHTML = links.map(([t, u]) => `<a class="btn" href="${esc(safeUrl(u))}">${esc(t)}</a>`).join("");
+$("#links").innerHTML = links.map(([t, u]) => `<a class="btn solid" href="${esc(safeUrl(u))}">${esc(t)}</a>`).join("");
 $("#links").hidden = !links.length;
 $("#skills").innerHTML = [...(P.skills || [])].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).map(s => `<li>${esc(s)}</li>`).join("");
 $("#footnote").textContent = `© ${new Date().getFullYear()} ${P.name || ""}`;
