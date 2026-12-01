@@ -33,7 +33,29 @@ $("#contact").innerHTML = [
 const links = [P.resume && ["Résumé", P.resume], P.linkedin && ["LinkedIn", P.linkedin], P.github && ["GitHub", P.github]].filter(Boolean);
 $("#links").innerHTML = links.map(([t, u]) => `<a class="btn solid" href="${esc(safeUrl(u))}">${esc(t)}</a>`).join("");
 $("#links").hidden = !links.length;
-$("#skills").innerHTML = [...(P.skills || [])].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).map(s => `<li>${esc(s)}</li>`).join("");
+const skills = (P.skills || []).map(k => typeof k === "string" ? { name: k } : k).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+$("#skills").innerHTML = skills.map(k => `<li tabindex="0" data-about="${esc(k.about || "")}" aria-label="${esc(k.name + (k.about ? ": " + k.about : ""))}">${esc(k.name)}</li>`).join("");
+{
+  const tip = document.createElement("div"); tip.className = "skilltip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+  let on = null;
+  const show = li => {
+    if (!li.dataset.about) return;
+    on?.classList.remove("on"); on = li; li.classList.add("on");
+    tip.textContent = li.dataset.about; tip.classList.add("show");
+    const r = li.getBoundingClientRect(), w = Math.min(280, innerWidth - 24);
+    tip.style.width = w + "px";
+    const left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+    const above = r.top - tip.offsetHeight - 10 > 60;
+    tip.style.left = left + "px"; tip.style.top = (above ? r.top - tip.offsetHeight - 10 : r.bottom + 10) + "px";
+  };
+  const hide = () => { on?.classList.remove("on"); on = null; tip.classList.remove("show"); };
+  const box = $("#skills");
+  box.addEventListener("pointerover", e => { const li = e.target.closest("li"); if (li) show(li); });
+  box.addEventListener("pointerleave", hide);
+  box.addEventListener("focusin", e => show(e.target));
+  box.addEventListener("focusout", hide);
+  addEventListener("scroll", () => on && show(on), { passive: true });
+}
 $("#footnote").textContent = `© ${new Date().getFullYear()} ${P.name || ""}`;
 
 /* ---------- apps ---------- */
