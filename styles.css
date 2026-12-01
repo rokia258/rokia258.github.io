@@ -184,9 +184,9 @@ figure{margin:0}figure img{max-width:100%;border-radius:12px;border:1px solid va
 .app{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,40%);align-items:start;gap:28px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .app>img{width:120px;height:120px;border-radius:27%;box-shadow:0 10px 40px rgba(31,107,255,.35)}
 .app h3{font-size:34px}.app p{margin:8px 0 14px;max-width:46em;font-size:17px}
-.shot{display:block;border-radius:12px;border:1px solid rgba(0,212,255,.55);box-shadow:0 0 0 1px rgba(31,107,255,.35),0 0 26px rgba(31,107,255,.45),0 0 60px rgba(0,212,255,.18);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.shot{display:block;padding:10px;background:#03060d;border-radius:14px;border:1px solid rgba(0,212,255,.55);box-shadow:0 0 0 1px rgba(31,107,255,.35),0 0 26px rgba(31,107,255,.45),0 0 60px rgba(0,212,255,.18);overflow:hidden;transition:box-shadow .2s,transform .2s}
 .shot:hover{box-shadow:0 0 0 1px rgba(0,212,255,.6),0 0 32px rgba(31,107,255,.6),0 0 80px rgba(0,212,255,.25);transform:translateY(-2px)}
-.shot img{display:block;width:100%;height:auto}
+.shot img{display:block;width:100%;height:auto;border-radius:6px}
 @media (max-width:1100px){.app{grid-template-columns:120px minmax(0,1fr)}.shot{grid-column:2/-1;max-width:640px}}
 .app ul.feat{margin:0 0 18px;padding-left:20px;display:grid;gap:4px}
 .app .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
