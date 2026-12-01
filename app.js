@@ -25,11 +25,34 @@ const roles = P.roles || (P.role ? [P.role] : []);
 $("#role").innerHTML = roles.map(r => `<span>${esc(r)}</span>`).join(" ");
 $("#intro").textContent = P.intro || "";
 const tel = String(P.phone || "").replace(/[^\d+]/g, "");
-$("#contact").innerHTML = [
-  P.email && ["Email", `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>`],
-  P.phone && ["Phone", `<a href="tel:${esc(tel)}">${esc(P.phone)}</a>`],
-  P.location && ["Location", esc(P.location)],
-].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+const COPYICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const contactHTML = [
+  P.email && ["Email", `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>`, P.email],
+  P.phone && ["Phone", `<a href="tel:${esc(tel)}">${esc(P.phone)}</a>`, P.phone],
+  P.location && ["Location", `<span>${esc(P.location)}</span>`, P.location],
+].filter(Boolean).map(([k, v, raw]) => `<dt>${k}</dt><dd>${v}<button type="button" class="copy" data-copy="${esc(raw)}" aria-label="Copy ${k.toLowerCase()}">${COPYICON}<span>Copy</span></button></dd>`).join("");
+$("#contact").innerHTML = contactHTML;
+$("#contactdlg-list").innerHTML = contactHTML;
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {
+    const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok;
+  }
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const ok = await copyText(b.dataset.copy), lab = b.querySelector("span");
+  lab.textContent = ok ? "Copied!" : "Press and hold to copy"; b.classList.toggle("done", ok);
+  clearTimeout(b._t); b._t = setTimeout(() => { lab.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+});
+{
+  const dlg = $("#contactdlg"), btn = $("#contactbtn");
+  if (!contactHTML) btn.hidden = true;
+  btn.addEventListener("click", () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); });
+  $("#contactclose").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => btn.focus());
+}
 const links = [P.resume && ["Résumé", P.resume], P.linkedin && ["LinkedIn", P.linkedin], P.github && ["GitHub", P.github]].filter(Boolean);
 $("#links").innerHTML = links.map(([t, u]) => `<a class="btn solid" href="${esc(safeUrl(u))}">${esc(t)}</a>`).join("");
 $("#links").hidden = !links.length;
