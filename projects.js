@@ -33,7 +33,7 @@ window.SITE = {
     // Shown in alphabetical order automatically. "about" is the description shown on hover.
     skills: [
       { name: "APIs", about: "Pulling data from web services and connecting tools together through their APIs." },
-      { name: "ChatGPT", about: "Using OpenAI's ChatGPT to research, draft, summarize and speed up analysis." },
+      { name: "Jupyter Notebook", about: "Interactive notebooks for writing Python, exploring data and showing results step by step, like the capstone notebook below." },
       { name: "Claude Code", about: "Building and shipping software with Anthropic's AI coding agent, right from the terminal." },
       { name: "CRMs", about: "Managing customer data, pipelines and reporting in customer relationship management systems." },
       { name: "Data Analysis Expressions (DAX)", about: "The formula language for calculated columns and measures in Power BI." },
