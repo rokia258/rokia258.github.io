@@ -97,8 +97,8 @@ const C = SITE.certification;
 const BADGE = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 38 14 60l9-4 5 8 4-18z" fill="var(--ver)" opacity=".85"/><path d="M44 38l6 22-9-4-5 8-4-18z" fill="var(--ver)" opacity=".85"/><circle cx="32" cy="26" r="22" fill="var(--ver)"/><circle cx="32" cy="26" r="15.5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="m24.5 26.5 5 5 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 if (C) $("#cert").innerHTML = `<div class="badge">${BADGE}<div><h3>${esc(C.title)}</h3></div><div class="iss">${esc(C.issuer || "")}</div>
   ${C.url ? `<a class="credlink" href="${esc(safeUrl(C.url))}">${BADGE}View verified credential ↗</a>` : ""}</div>
-  <div>${C.description ? `<p class="desc">${esc(C.description)}</p>` : ""}
-  ${(C.criteria || []).length ? `<h3 class="crit">Earning criteria</h3><div class="crits">${C.criteria.map(g => `<section><h4>${esc(g.group)}</h4><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div>` : ""}</div>`;
+  ${C.description ? `<p class="desc">${esc(C.description)}</p>` : "<span></span>"}
+  ${(C.criteria || []).length ? `<div class="critwrap"><h3 class="crit">Earning criteria</h3><div class="crits">${C.criteria.map(g => `<section><h4>${esc(g.group)}</h4><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div></div>` : ""}`;
 else $("#certification").hidden = true;
 
 /* ---------- music ---------- */
