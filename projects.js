@@ -22,8 +22,9 @@ window.SITE = {
     pageTitle: "Ryan MacDonald Portfolio", // the title on the browser tab
     photo: "files/ryan.jpg", // e.g. "files/ryan.jpg" (shown in a circle next to your name)
     roles: ["Data Analyst", "Operations Leader", "App Builder"],
+    // Wrap a word in *asterisks* to show it in italics.
     intro:
-      "Welcome! Explore my data project hands-on: step through the interactive charts, search the full dataset and read the code behind it. You can also view my verified data analytics credential, download Ensemble, my music producer app for Mac, and listen to the music I've produced on Spotify.",
+      "Welcome! Explore my data project hands-on: step through the interactive charts, search the full dataset and read the code behind it. You can also view my verified data analytics credential, download *Ensemble*, my music producer app for Mac, and listen to the music I've produced on Spotify.",
     email: "riemack@gmail.com",
     phone: "(+1) 781-775-8980",
     location: "Brookline, MA, USA",

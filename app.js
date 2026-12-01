@@ -23,7 +23,7 @@ $("#name").textContent = P.name || "";
 if (P.photo) { const ph = $("#photo"); ph.src = safeUrl(P.photo); ph.alt = `Photo of ${P.name || ""}`; ph.hidden = false; }
 const roles = P.roles || (P.role ? [P.role] : []);
 $("#role").innerHTML = roles.map(r => `<span>${esc(r)}</span>`).join(" ");
-$("#intro").textContent = P.intro || "";
+$("#intro").innerHTML = esc(P.intro || "").replace(/\*([^*]+)\*/g, "<em>$1</em>");
 const contactHTML = SH.contactHTML(P);
 $("#contact").innerHTML = contactHTML;
 $("#contactdlg-list").innerHTML = contactHTML;
