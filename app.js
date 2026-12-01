@@ -99,15 +99,11 @@ document.querySelectorAll(".nav nav a").forEach(a => { const t = document.queryS
 
 /* ---------- cards + bands ---------- */
 const projects = SITE.projects || [];
-$("#cards").innerHTML = projects.map(p => `<a class="card" href="#${esc(p.id)}">
-  <span class="kick">${esc(p.kicker || "")}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary || "")}</p>
-  <ul class="chips">${(p.tools || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul><span class="go">Explore →</span></a>`).join("");
-
 const usable = s => s && (s.type !== "tableau" || s.url);
-$("#projectbands").innerHTML = projects.map(p => {
+$("#projectbands").innerHTML = projects.map((p, pi) => {
   const secs = (p.sections || []).filter(usable);
   return `<section class="band proj" id="${esc(p.id)}"><div class="wrap">
-  <div class="phead"><div><span class="kick">${esc(p.kicker || "")}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary || "")}</p></div>
+  ${pi === 0 ? `<h2 class="sectitle">Data Projects</h2>` : ""}<div class="phead"><div>${p.kicker ? `<span class="kick">${esc(p.kicker)}</span>` : ""}<h2 class="ptitle">${esc(p.title)}</h2><p>${esc(p.summary || "")}</p></div>
   ${p.finding ? `<div class="finding">${esc(p.finding)}</div>` : ""}</div>
   ${(p.stats || []).length ? `<div class="stats">${p.stats.map(s => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>` : ""}
   <div class="tabs" role="tablist">${secs.map((s, i) => `<button role="tab" id="t-${esc(p.id)}-${i}" aria-selected="${i === 0}" data-p="${esc(p.id)}" data-i="${i}">${esc(s.label || s.type)}</button>`).join("")}</div>
@@ -318,10 +314,10 @@ function project(rows, W, H, pad = 10) {
     const maxPop = Math.max(...d.rows.map(r => r.pop)), maxH = Math.sqrt(Math.max(...d.rows.map(r => val(r, "heat", "all"))));
     const draw = () => {
       const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-      const pr = project(d.rows, W * 1.08, H * 1.02, 0), sc = Math.min(W, H) / 520;
+      const pr = project(d.rows, W, H - 46, Math.max(12, H * 0.05)), sc = Math.min(W, H) / 460;
       svg.innerHTML = [...d.rows].sort((a, b) => b.pop - a.pop).map(r => {
         const [x, y] = pr(r), t = Math.sqrt(val(r, "heat", "all")) / maxH;
-        return `<circle cx="${(x + W * 0.04).toFixed(1)}" cy="${(y - H * 0.0).toFixed(1)}" r="${((1.6 + Math.sqrt(r.pop / maxPop) * 16) * sc).toFixed(1)}" fill="${ramp("heat", 0.35 + t * 0.65)}" fill-opacity="${(0.45 + t * 0.55).toFixed(2)}" stroke="#040508" stroke-width="0.8"/>`;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((1.6 + Math.sqrt(r.pop / maxPop) * 16) * sc).toFixed(1)}" fill="${ramp("heat", 0.35 + t * 0.65)}" fill-opacity="${(0.45 + t * 0.55).toFixed(2)}" stroke="#040508" stroke-width="0.8"/>`;
       }).join("");
     };
     new ResizeObserver(draw).observe(svg);

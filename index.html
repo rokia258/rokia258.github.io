@@ -40,9 +40,10 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 .nav nav a[aria-current=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--cyan)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-bottom:1px solid var(--line)}
-.hero .copy{container-type:inline-size;padding:clamp(32px,6vw,88px) max(5vw,16px);padding-right:clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
-.hero h1{font-size:clamp(40px,12.5cqi,96px);line-height:.92;letter-spacing:-.01em}
+.hero{border-bottom:1px solid var(--line)}
+.hero{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.hero .copy{container-type:inline-size;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.hero h1{font-size:clamp(40px,12.5cqi,88px);line-height:.92;letter-spacing:-.01em}
 .namerow{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2vw,24px)}
 #photo{flex:none;width:clamp(72px,8vw,104px);height:clamp(72px,8vw,104px);border-radius:50%;object-fit:cover;box-shadow:0 2px 12px rgba(0,0,0,.14)}
 .hero .role{font:600 clamp(22px,2.4vw,30px)/1.15 "Sofia Sans Condensed",sans-serif;color:var(--ver-ink);margin:14px 0 0}
@@ -65,12 +66,13 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 .btn:disabled{opacity:.4;cursor:default;filter:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
 .chips li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.cover{position:relative;background:radial-gradient(120% 90% at 62% 45%,#0c2a66 0%,#071433 45%,#040508 100%);color:#fff;overflow:hidden;min-height:360px;border-left:1px solid var(--line)}
+.cover{position:relative;background:radial-gradient(70% 110% at 50% 50%,#0c2a66 0%,#071433 45%,#040508 100%);color:#fff;overflow:hidden;height:clamp(260px,34vw,460px);border-bottom:1px solid var(--line)}
 .cover svg{position:absolute;inset:0;width:100%;height:100%}
-.cover .note{position:absolute;left:24px;bottom:20px;right:24px;font-size:13px;opacity:.92;max-width:28em}
+.cover .note{position:absolute;left:max(5vw,16px);bottom:18px;right:24px;font-size:13px;opacity:.85;max-width:28em}
 
 /* project index */
-.index h2,.proj h2{font-size:clamp(32px,4.4vw,52px)}
+.proj h2.sectitle{font-size:clamp(32px,4.4vw,52px);margin-bottom:22px}
+.proj h2.ptitle{font-size:clamp(28px,3.4vw,40px)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:24px}
 .card{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--card);transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--ver);transform:translateY(-2px)}
@@ -204,9 +206,10 @@ figure{margin:0}figure img{max-width:100%;border-radius:12px;border:1px solid va
 
 @media (max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.steps{flex-direction:row;overflow-x:auto}.steps button{flex:none;width:auto}.phead{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.cert{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-right:max(5vw,16px)}.cover{min-height:320px;order:0}}
+
 @media (max-width:420px){.nav .long{display:none}}
 @media (max-width:600px){
+  .cover{height:300px}.cover .note{font-size:12px;bottom:12px}
   .nav .wrap{padding-inline:8px}.nav nav a{padding:0 7px;font-size:14px}.nav nav a.home{padding:0 8px}
   .app{grid-template-columns:minmax(0,1fr);padding:20px}.app img{width:88px;height:88px;border-radius:20px}
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -240,18 +243,15 @@ figure{margin:0}figure img{max-width:100%;border-radius:12px;border:1px solid va
       <div><h2 class="skillhead" id="skills-title">Skills</h2>
       <ul class="skills" id="skills" aria-labelledby="skills-title"></ul></div>
     </div>
-    <div class="cover" aria-label="Map of the 854 European cities in the capstone dataset">
-      <svg id="coverfig" role="img" aria-hidden="true"></svg>
-      <div class="note">854 European cities from the capstone, sized by population. Brighter dots carry more excess heat.</div>
-    </div>
   </section>
 
-  <section class="band index" id="projects"><div class="wrap">
-    <h2>Data Projects</h2>
-    <div class="cards" id="cards"></div>
-  </div></section>
+  <section class="banner cover" aria-label="Map of the 854 European cities in the capstone dataset">
+    <svg id="coverfig" role="img" aria-hidden="true"></svg>
+    <div class="note">854 European cities from the capstone, sized by population. Brighter dots carry more excess heat.</div>
+  </section>
 
-  <div id="projectbands"></div>
+
+  <div id="projects"><div id="projectbands"></div></div>
 
   <section class="band sect" id="certification"><div class="wrap">
     <h2>Certification</h2>
@@ -271,7 +271,7 @@ figure{margin:0}figure img{max-width:100%;border-radius:12px;border:1px solid va
 
 <footer class="foot"><div class="wrap"><span id="footnote"></span><a href="#top">Back to top ↑</a></div></footer>
 
-<script src="projects.js?v=20261130211500"></script>
-<script src="app.js?v=20261130211500"></script>
+<script src="projects.js?v=20261130213137"></script>
+<script src="app.js?v=20261130213137"></script>
 </body>
 </html>

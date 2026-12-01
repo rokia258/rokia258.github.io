@@ -132,7 +132,6 @@ window.SITE = {
     {
       id: "eu-heat",
       title: "Who is most at risk from Europe's rising heat?",
-      kicker: "Capstone project",
       summary:
         "An analysis of projected temperature-related mortality in 854 European cities, looking for the regions and age groups most exposed to excess heat, so policymakers and the public can prepare.",
       tools: ["Excel", "Python", "Tableau"],
