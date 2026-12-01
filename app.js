@@ -26,11 +26,12 @@ $("#role").innerHTML = roles.map(r => `<span>${esc(r)}</span>`).join(" ");
 $("#intro").textContent = P.intro || "";
 const tel = String(P.phone || "").replace(/[^\d+]/g, "");
 const COPYICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const CHECKICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const contactHTML = [
   P.email && ["Email", `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>`, P.email],
   P.phone && ["Phone", `<a href="tel:${esc(tel)}">${esc(P.phone)}</a>`, P.phone],
   P.location && ["Location", `<span>${esc(P.location)}</span>`, P.location],
-].filter(Boolean).map(([k, v, raw]) => `<dt>${k}</dt><dd>${v}<button type="button" class="copybtn" data-copy="${esc(raw)}" aria-label="Copy ${k.toLowerCase()}">${COPYICON}<span>Copy</span></button></dd>`).join("");
+].filter(Boolean).map(([k, v, raw]) => `<dt>${k}</dt><dd>${v}<button type="button" class="copybtn" data-copy="${esc(raw)}" aria-label="Copy ${k.toLowerCase()}" title="Copy">${COPYICON}</button></dd>`).join("");
 $("#contact").innerHTML = contactHTML;
 $("#contactdlg-list").innerHTML = contactHTML;
 async function copyText(t) {
@@ -41,9 +42,9 @@ async function copyText(t) {
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest(".copybtn"); if (!b) return;
-  const ok = await copyText(b.dataset.copy), lab = b.querySelector("span");
-  lab.textContent = ok ? "Copied!" : "Press and hold to copy"; b.classList.toggle("done", ok);
-  clearTimeout(b._t); b._t = setTimeout(() => { lab.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+  const ok = await copyText(b.dataset.copy);
+  b.innerHTML = ok ? CHECKICON : COPYICON; b.classList.toggle("done", ok); b.title = ok ? "Copied" : "Press and hold the text to copy";
+  clearTimeout(b._t); b._t = setTimeout(() => { b.innerHTML = COPYICON; b.classList.remove("done"); b.title = "Copy"; }, 1500);
 });
 {
   const dlg = $("#contactdlg"), btn = $("#contactbtn");
