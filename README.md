@@ -37,3 +37,7 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000 in your browser. (Opening `index.html` by double-clicking won't load the files.)
+
+## If an update doesn't show up
+Browsers keep a saved copy of the site for a few minutes. Press Cmd + Shift + R (Ctrl + Shift + R on Windows) to reload it.
+If you edit `projects.js` yourself, also change the number after `projects.js?v=` in `index.html` (any new number works) so visitors get the new version right away.
