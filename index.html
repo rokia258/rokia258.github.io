@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joseph MacDonald · Data Projects</title>
-<meta name="description" content="Data analysis portfolio: interactive Tableau, Excel and Python projects.">
+<title>Ryan MacDonald · Portfolio</title>
+<meta name="description" content="Ryan MacDonald: data analyst, operations leader and app builder. Interactive Tableau, Excel and Python projects, apps, certification and music.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
@@ -33,17 +33,26 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
-.nav .me{font:800 20px/1 "Sofia Sans Condensed",sans-serif;text-decoration:none;margin-right:auto}
-.nav nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:var(--mute)}
+.nav .wrap{display:flex;align-items:center;padding:8px max(5vw,16px);max-width:none}
+.nav nav{display:flex;gap:2px;align-items:center}
+.nav nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:0 14px;border-radius:8px;font-weight:600;color:var(--mute);white-space:nowrap}
+.nav nav a.home{padding:0 12px;color:var(--ink)}
 .nav nav a:hover{color:var(--ink);background:var(--soft)}
+.nav nav a[aria-current=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ver)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(640px,88vh);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-bottom:1px solid var(--line)}
 .hero .copy{padding:clamp(32px,6vw,88px) max(5vw,16px);padding-right:clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
 .hero h1{font-size:clamp(52px,8vw,104px);line-height:.92;letter-spacing:-.01em}
-.hero .role{font:600 clamp(22px,2.4vw,30px)/1.1 "Sofia Sans Condensed",sans-serif;color:var(--ver-ink)}
+.hero .role{font:600 clamp(22px,2.4vw,30px)/1.15 "Sofia Sans Condensed",sans-serif;color:var(--ver-ink);margin:14px 0 0}
+.hero .role span{white-space:nowrap}.hero .role span:not(:last-child)::after{content:"·";margin:0 .2em 0 .45em;color:var(--mute)}
+.contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:16px}
+.contact dt{color:var(--mute);font-size:14px;padding-top:2px}
+.contact dd{margin:0;font-weight:500}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line)}.contact a:hover{border-color:var(--ver)}
+.skillhead{font-size:28px;margin:6px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.skills{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:1fr;gap:8px}
+.skills li{display:flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:14px;font-weight:500;line-height:1.25}
 .hero p{max-width:34em;margin:0;font-size:17px}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer}
@@ -163,16 +172,39 @@ summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:44px}
 .tableau iframe{width:100%;height:min(860px,85vh);border:1px solid var(--line);border-radius:12px;background:#fff}
 figure{margin:0}figure img{max-width:100%;border-radius:12px;border:1px solid var(--line)}figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
-footer h2{font-size:clamp(32px,4.4vw,52px)}
-footer .contact{display:grid;gap:6px;font-size:15px}
+.sect{border-top:1px solid var(--line)}
+.sect h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:24px}
+.app{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.app img{width:120px;height:120px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.app h3{font-size:34px}.app p{margin:8px 0 14px;max-width:46em;font-size:17px}
+.app ul.feat{margin:0 0 18px;padding-left:20px;display:grid;gap:4px}
+.app .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cert{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.badge{padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg);display:grid;gap:14px;justify-items:start}
+.badge svg{width:84px;height:84px}
+.badge h3{font-size:30px}.badge .iss{color:var(--mute);font-weight:500;margin-top:-8px}
+.credlink{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.credlink:hover{background:var(--ver);color:#fff}.credlink svg{width:20px;height:20px}
+.cert .desc{font-size:17px;margin:0 0 24px;max-width:48em}
+.cert h3.crit{font-size:26px;margin-bottom:12px}
+.crits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.crits section{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.crits h4{margin:0 0 8px;font-size:16px}
+.crits ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.spot iframe{width:100%;height:352px;border:0;border-radius:12px;display:block}
+.spot p{margin:12px 0 0}
+.foot{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot a{color:inherit}
 .small{font-size:13px;color:var(--mute)}
 
 @media (max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.steps{flex-direction:row;overflow-x:auto}.steps button{flex:none;width:auto}.phead{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.cert{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-right:max(5vw,16px)}.cover{min-height:320px;order:0}}
+@media (max-width:420px){.nav .long{display:none}}
 @media (max-width:600px){
-  .nav nav a{padding:10px 8px;font-size:14px}
+  .nav .wrap{padding-inline:8px}.nav nav a{padding:0 7px;font-size:14px}.nav nav a.home{padding:0 8px}
+  .app{grid-template-columns:minmax(0,1fr);padding:20px}.app img{width:88px;height:88px;border-radius:20px}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .brow{grid-template-columns:minmax(0,104px) minmax(0,1fr) 52px;font-size:13px}
   .multi{grid-template-columns:minmax(0,1fr)}
   .stage{padding:10px}.stage .fig{min-height:340px}
@@ -183,18 +215,25 @@ footer .contact{display:grid;gap:6px;font-size:15px}
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="me" href="#top" id="navname">Portfolio</a>
-  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main" class="scroll">
+    <a href="#top" class="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></a>
+    <a href="#projects"><span class="long">Data&nbsp;</span>Projects</a>
+    <a href="#apps">Apps</a>
+    <a href="#certification">Certification</a>
+    <a href="#music">Music</a>
+  </nav>
 </div></header>
 
 <main id="top">
   <section class="hero">
     <div class="copy">
-      <h1 id="name"></h1>
-      <div class="role" id="role"></div>
+      <div><h1 id="name"></h1>
+      <p class="role" id="role"></p></div>
       <p id="intro"></p>
+      <dl class="contact" id="contact"></dl>
       <div class="links" id="links"></div>
-      <ul class="chips" id="skills" aria-label="Skills"></ul>
+      <div><h2 class="skillhead" id="skills-title">Skills</h2>
+      <ul class="skills" id="skills" aria-labelledby="skills-title"></ul></div>
     </div>
     <div class="cover" aria-label="Map of the 854 European cities in the capstone dataset">
       <svg id="coverfig" role="img" aria-hidden="true"></svg>
@@ -203,17 +242,29 @@ footer .contact{display:grid;gap:6px;font-size:15px}
   </section>
 
   <section class="band index" id="projects"><div class="wrap">
-    <h2>Projects</h2>
+    <h2>Data Projects</h2>
     <div class="cards" id="cards"></div>
   </div></section>
 
   <div id="projectbands"></div>
+
+  <section class="band sect" id="apps"><div class="wrap">
+    <h2>Apps</h2>
+    <div class="apps" id="applist"></div>
+  </div></section>
+
+  <section class="band sect" id="certification"><div class="wrap">
+    <h2>Certification</h2>
+    <div class="cert" id="cert"></div>
+  </div></section>
+
+  <section class="band sect" id="music"><div class="wrap">
+    <h2>Music</h2>
+    <div id="musicbox"></div>
+  </div></section>
 </main>
 
-<footer class="band" id="contact"><div class="wrap">
-  <div><h2>Let's talk data</h2><p class="small" id="footnote"></p></div>
-  <div class="contact" id="contactlinks"></div>
-</div></footer>
+<footer class="foot"><div class="wrap"><span id="footnote"></span><a href="#top">Back to top ↑</a></div></footer>
 
 <script src="projects.js"></script>
 <script src="app.js"></script>

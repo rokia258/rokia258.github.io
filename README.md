@@ -17,6 +17,7 @@ PDFs show page by page, and Tableau Public dashboards embed live.
 
 1. Open `projects.js`.
 2. To change your intro or add your email / LinkedIn / GitHub, edit the `profile` part at the top.
+   The `apps`, `certification` and `music` parts right below it fill the Apps, Certification and Music tabs.
 3. To add a project, copy the commented example block at the bottom, remove the `/*` and `*/` around it, and fill it in.
 4. Put the project's files (for example `My_Workbook.xlsx`) in the `files` folder and point to them as `files/My_Workbook.xlsx`.
 5. Save. On GitHub, your site updates about a minute after you commit.

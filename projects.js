@@ -18,15 +18,89 @@
 
 window.SITE = {
   profile: {
-    name: "Joseph MacDonald",
-    role: "Data Analyst",
+    name: "Ryan MacDonald",
+    roles: ["Data Analyst", "Operations Leader", "App Builder"],
     intro:
       "I turn messy public data into clear stories that people can act on, using Excel, Python and Tableau. Below are projects you can explore right here: open the data, run through the charts and read the code.",
-    email: "",        // e.g. "you@example.com"
+    email: "riemack@gmail.com",
+    phone: "(+1) 781-775-8980",
+    location: "Brookline, MA, USA",
     linkedin: "",     // e.g. "https://www.linkedin.com/in/your-name"
-    github: "",       // e.g. "https://github.com/your-name"
+    github: "https://github.com/rymacd-projects",
     resume: "",       // e.g. "files/Resume.pdf"
-    skills: ["Excel", "Python (pandas)", "Tableau", "Data cleaning", "Data storytelling"],
+    // Shown in alphabetical order automatically, so add new skills anywhere in the list.
+    skills: [
+      "SQL", "Microsoft Excel", "Power BI", "Tableau", "Python", "Pandas", "Statistics",
+      "Linear regression", "Data visualization", "Matplotlib", "Seaborn", "Plotly",
+      "Data cleaning", "Generative AI", "Data governance", "Data Analysis Expressions (DAX)",
+      "Data storytelling", "Data modeling", "Machine learning", "APIs", "Web scraping",
+      "Sentiment analysis",
+    ],
+  },
+
+  /* ---- Apps tab: copy a { ... } block to add another app ---- */
+  apps: [
+    {
+      name: "Ensemble",
+      icon: "files/ensemble-icon.png",
+      summary:
+        "A black-and-blue music app for the Mac. It keeps all your songs in one Spotify-style library, organizes them into playlists, posts them to beat and distribution sites, and checks them for samples.",
+      features: [
+        "Music library with AI-generated creative names, BPM, duration, notes and drag-and-drop playlists",
+        "Cover art auto-cropped to the 3000 × 3000 size Spotify asks for",
+        "Upload flow for BeatStars, Traktrain, Airbit and DistroKid",
+        "Sample Finder that listens with Shazam and searches WhoSampled and Google",
+        "Spotify-style player bar with keyboard shortcuts",
+      ],
+      tools: ["Swift", "SwiftUI", "macOS 14+"],
+      url: "https://github.com/rymacd-projects/Ensemble",
+      linkLabel: "View on GitHub",
+    },
+  ],
+
+  /* ---- Certification tab ---- */
+  certification: {
+    title: "Data Analytics Bootcamp",
+    issuer: "General Assembly",
+    url: "https://badges.parchment.com/public/assertions/EiqiVhU6QAGPXk1CfAiCZQ",
+    description:
+      "Badge earners who've successfully completed the General Assembly Data Analytics Bootcamp committed themselves to an immersive educational experience where they received the best of live learning and expert-led practice in data analytics. They've learned in-demand skills in data acquisition and cleaning with SQL, along with Tableau, Python, and Power BI skills, statistics and math for data analysts, and analysis and interpretation with Excel—plus a 360-degree view of AI—from the foundational principles of generative AI to how to write effective prompts. General Assembly Data Analytics Bootcamp grads are motivated and ready to excel in data analytics careers.",
+    criteria: [
+      { group: "Data Quality & Ethical Practices", items: [
+        "Identified limitations and quality issues in unfamiliar datasets, including missing data or unreliable sources.",
+        "Diagnosed missing data types and assessed dataset reliability using an established checklist.",
+        "Explained ethical and regulatory issues in data acquisition, including GDPR and landmark data governance legislation.",
+        "Applied ethical data scraping principles to real-world scenarios.",
+      ] },
+      { group: "Statistic Analysis & Modeling", items: [
+        "Differentiate between key descriptive statistics, such as mean and median, and their appropriate use.",
+        "Applied linear regression principles, minimizing residuals and evaluating models using RMSE.",
+        "Chose and justified appropriate models to solve given problems, identifying independent variables and considering bias in data and models.",
+        "Conducted exploratory data analysis in Pandas and evaluated metric significance.",
+      ] },
+      { group: "Tools & Techniques", items: [
+        "Used tools such as SQL, Excel, Tableau, and Python to compute statistics, clean data, and analyze datasets.",
+        "Applied syntax and commands to clean, transform, and analyze data while debugging queries and applying Boolean logic in SQL.",
+        "Selected appropriate visualizations to communicate insights effectively",
+        "Created data visualizations using tools like Matplotlib, Seaborn, and Plotly.",
+        "Deployed a Python script on a cloud service to demonstrate continuous monitoring and analysis.",
+      ] },
+      { group: "Analytical Workflow & Communication", items: [
+        "Followed the analytics workflow to plan and implement full data analyses, selecting appropriate calculations and determining required data cleaning or manipulation.",
+        "Demonstrated algorithmic thinking by breaking down complex analytical questions into smaller steps.",
+        "Delivered a concise technical presentation to a non-technical audience.",
+      ] },
+      { group: "Data Governance & Agile Methodologies", items: [
+        "Identified advantages and disadvantages of relational and non-relational databases.",
+        "Explored agile working frameworks, including Scrum and Kanban, and their applications in collaborative projects.",
+        "Demonstrated understanding of continuous analysis processes and data governance best practices.",
+      ] },
+    ],
+  },
+
+  /* ---- Music tab: paste the Spotify link of an artist, album, track or playlist ---- */
+  music: {
+    spotify: "https://open.spotify.com/artist/4fP9JRoe2FJYuqpwqZtTSU",
   },
 
   projects: [

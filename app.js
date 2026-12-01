@@ -18,25 +18,61 @@ async function getFile(path, kind) {
 const fail = (el, e, file) => { el.innerHTML = `<div class="msg">${esc(e.message || e)}${file ? ` <a href="${esc(safeUrl(file))}">Open the file directly</a>.` : ""}</div>`; };
 
 /* ---------- profile ---------- */
-document.title = `${P.name || "Portfolio"} · Data Projects`;
-$("#navname").textContent = P.name || "Portfolio";
+document.title = `${P.name || "Portfolio"} · Portfolio`;
 $("#name").textContent = P.name || "";
-$("#role").textContent = P.role || "";
+const roles = P.roles || (P.role ? [P.role] : []);
+$("#role").innerHTML = roles.map(r => `<span>${esc(r)}</span>`).join(" ");
 $("#intro").textContent = P.intro || "";
-$("#skills").innerHTML = (P.skills || []).map(s => `<li>${esc(s)}</li>`).join("");
-const links = [
-  ["Explore projects", "#projects", true],
-  P.resume && ["Résumé", P.resume], P.linkedin && ["LinkedIn", P.linkedin], P.github && ["GitHub", P.github],
-].filter(Boolean);
-$("#links").innerHTML = links.map(([t, u, solid]) => `<a class="btn${solid ? " solid" : ""}" href="${esc(safeUrl(u))}">${esc(t)}</a>`).join("");
-const contact = [
-  P.email && `<div>Email: <a href="mailto:${esc(P.email)}">${esc(P.email)}</a></div>`,
-  P.linkedin && `<div><a href="${esc(safeUrl(P.linkedin))}">LinkedIn</a></div>`,
-  P.github && `<div><a href="${esc(safeUrl(P.github))}">GitHub</a></div>`,
-  P.resume && `<div><a href="${esc(safeUrl(P.resume))}">Résumé</a></div>`,
-].filter(Boolean);
-$("#contactlinks").innerHTML = contact.join("") || `<div class="small">Contact details coming soon.</div>`;
+const tel = String(P.phone || "").replace(/[^\d+]/g, "");
+$("#contact").innerHTML = [
+  P.email && ["Email", `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>`],
+  P.phone && ["Phone", `<a href="tel:${esc(tel)}">${esc(P.phone)}</a>`],
+  P.location && ["Location", esc(P.location)],
+].filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+const links = [P.resume && ["Résumé", P.resume], P.linkedin && ["LinkedIn", P.linkedin], P.github && ["GitHub", P.github]].filter(Boolean);
+$("#links").innerHTML = links.map(([t, u]) => `<a class="btn" href="${esc(safeUrl(u))}">${esc(t)}</a>`).join("");
+$("#links").hidden = !links.length;
+$("#skills").innerHTML = [...(P.skills || [])].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })).map(s => `<li>${esc(s)}</li>`).join("");
 $("#footnote").textContent = `© ${new Date().getFullYear()} ${P.name || ""}`;
+
+/* ---------- apps ---------- */
+const APPS = SITE.apps || [];
+$("#applist").innerHTML = APPS.map(a => `<article class="app">
+  ${a.icon ? `<img src="${esc(safeUrl(a.icon))}" alt="${esc(a.name)} app icon">` : "<span></span>"}
+  <div><h3>${esc(a.name)}</h3><p>${esc(a.summary || "")}</p>
+  ${(a.features || []).length ? `<ul class="feat">${a.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+  <div class="row"><ul class="chips">${(a.tools || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  ${a.url ? `<a class="btn solid" href="${esc(safeUrl(a.url))}">${esc(a.linkLabel || "Open")} ↗</a>` : ""}</div></div></article>`).join("");
+$("#apps").hidden = !APPS.length;
+
+/* ---------- certification ---------- */
+const C = SITE.certification;
+const BADGE = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 38 14 60l9-4 5 8 4-18z" fill="var(--ver)" opacity=".85"/><path d="M44 38l6 22-9-4-5 8-4-18z" fill="var(--ver)" opacity=".85"/><circle cx="32" cy="26" r="22" fill="var(--ver)"/><circle cx="32" cy="26" r="15.5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="m24.5 26.5 5 5 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+if (C) $("#cert").innerHTML = `<div class="badge">${BADGE}<div><h3>${esc(C.title)}</h3></div><div class="iss">${esc(C.issuer || "")}</div>
+  ${C.url ? `<a class="credlink" href="${esc(safeUrl(C.url))}">${BADGE}View verified credential ↗</a>` : ""}</div>
+  <div>${C.description ? `<p class="desc">${esc(C.description)}</p>` : ""}
+  ${(C.criteria || []).length ? `<h3 class="crit">Earning criteria</h3><div class="crits">${C.criteria.map(g => `<section><h4>${esc(g.group)}</h4><ul>${g.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div>` : ""}</div>`;
+else $("#certification").hidden = true;
+
+/* ---------- music ---------- */
+const M = SITE.music || {};
+const sp = String(M.spotify || "").match(/^https:\/\/open\.spotify\.com\/(?:embed\/)?(artist|album|track|playlist|show|episode)\/([A-Za-z0-9]+)/);
+if (sp) $("#musicbox").innerHTML = `<div class="spot"><iframe title="Spotify player" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  <p><a href="https://open.spotify.com/${sp[1]}/${sp[2]}">Open in Spotify ↗</a></p></div>`;
+else $("#music").hidden = true;
+
+/* ---------- nav: hide tabs with no content, mark the section in view ---------- */
+document.querySelectorAll(".nav nav a").forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t && t.hidden) a.hidden = true; });
+{
+  const navLinks = [...document.querySelectorAll(".nav nav a")];
+  const mark = () => {
+    const y = scrollY + 120; let cur = navLinks[0];
+    for (const a of navLinks) { const t = document.querySelector(a.getAttribute("href")); if (t && !t.hidden && t.offsetTop <= y) cur = a; }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = navLinks.filter(a => !a.hidden).pop();
+    navLinks.forEach(a => a.setAttribute("aria-current", a === cur && a.getAttribute("href") !== "#top"));
+  };
+  addEventListener("scroll", mark, { passive: true }); mark();
+}
 
 /* ---------- cards + bands ---------- */
 const projects = SITE.projects || [];
