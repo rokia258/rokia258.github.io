@@ -49,7 +49,8 @@ $("#applist").innerHTML = APPS.map(a => `<article class="app">
   <div><h3>${esc(a.name)}</h3><p>${esc(a.summary || "")}</p>
   ${(a.features || []).length ? `<ul class="feat">${a.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
   <div class="row"><ul class="chips">${(a.tools || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-  ${a.url ? `<a class="btn solid" href="${esc(safeUrl(a.url))}">${esc(a.linkLabel || "Open")} ↗</a>` : ""}</div></div></article>`).join("");
+  ${a.url ? `<a class="btn solid" href="${esc(safeUrl(a.url))}">${esc(a.linkLabel || "Open")} ↗</a>` : ""}</div></div>
+  ${a.screenshot ? `<a class="shot" href="${esc(safeUrl(a.screenshot))}" target="_blank" rel="noopener" aria-label="Open the ${esc(a.name)} screenshot full size"><img src="${esc(safeUrl(a.screenshot))}" alt="${esc(a.name)} app screenshot: the Your Music library with the player bar" loading="lazy"></a>` : ""}</article>`).join("");
 $("#apps").hidden = !APPS.length;
 
 /* ---------- certification ---------- */
