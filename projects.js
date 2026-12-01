@@ -85,7 +85,7 @@ window.SITE = {
 
   /* ---- Certification tab ---- */
   certification: {
-    title: "Data Analytics Bootcamp",
+    title: "Data Analytics Certified",
     issuer: "General Assembly",
     url: "https://badges.parchment.com/public/assertions/EiqiVhU6QAGPXk1CfAiCZQ",
     description:
