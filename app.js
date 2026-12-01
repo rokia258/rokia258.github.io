@@ -306,8 +306,8 @@ async function notebook(s, el) {
 }
 
 /* ---------- capstone: heat story ---------- */
-// Sequential ramps for a dark page: dim = less, bright = more. Heat = orange/red, cold = Ensemble blue, death rate = neutral.
-const RAMP = { heat: ["#3d1208", "#ff4a1c", "#ffc27a"], cold: ["#0d2250", "#1f6bff", "#8ff0ff"], death: ["#1c2130", "#7c8496", "#eef1f6"] };
+// Sequential ramps for a dark page: dim = less, bright = more. Heat = orange/red, cold = Ensemble blue, death rate = purple.
+const RAMP = { heat: ["#3d1208", "#ff4a1c", "#ffc27a"], cold: ["#0d2250", "#1f6bff", "#8ff0ff"], death: ["#22123f", "#8a4dff", "#e3d0ff"] };
 const LABEL = { heat: "Excess heat", cold: "Excess cold", death: "Death rate" };
 const UNIT = { heat: "excess heat (high estimate)", cold: "excess cold (high estimate)", death: "deaths per 1,000" };
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
