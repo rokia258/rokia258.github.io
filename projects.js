@@ -19,7 +19,7 @@
 window.SITE = {
   profile: {
     name: "Ryan MacDonald",
-    photo: "",       // e.g. "files/ryan.jpg" (shown in a circle next to your name)
+    photo: "files/ryan.jpg", // e.g. "files/ryan.jpg" (shown in a circle next to your name)
     roles: ["Data Analyst", "Operations Leader", "App Builder"],
     intro:
       "I turn messy public data into clear stories that people can act on, using Excel, Python and Tableau. Below are projects you can explore right here: open the data, run through the charts and explore. As a bonus, find my premier music app 'Ensemble' below for download, along with my music ready for listening.",
