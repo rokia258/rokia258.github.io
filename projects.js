@@ -27,7 +27,7 @@ window.SITE = {
     email: "riemack@gmail.com",
     phone: "(+1) 781-775-8980",
     location: "Brookline, MA, USA",
-    linkedin: "",     // e.g. "https://www.linkedin.com/in/your-name"
+    linkedin: "https://www.linkedin.com/in/jryanmacdonald/",
     github: "https://github.com/rymacd-projects",
     resume: "",       // e.g. "files/Resume.pdf"
     // Shown in alphabetical order automatically. "about" is the description shown on hover.

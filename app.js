@@ -54,7 +54,7 @@ document.addEventListener("click", async e => {
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("close", () => btn.focus());
 }
-const links = [P.resume && ["Résumé", P.resume], P.linkedin && ["LinkedIn", P.linkedin], P.github && ["GitHub", P.github]].filter(Boolean);
+const links = [P.github && ["GitHub", P.github], P.linkedin && ["LinkedIn", P.linkedin], P.resume && ["Résumé", P.resume]].filter(Boolean);
 $("#links").innerHTML = links.map(([t, u]) => `<a class="btn solid" href="${esc(safeUrl(u))}">${esc(t)}</a>`).join("");
 $("#links").hidden = !links.length;
 const skills = (P.skills || []).map(k => typeof k === "string" ? { name: k } : k).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
