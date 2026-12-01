@@ -264,7 +264,8 @@ async function notebook(s, el) {
 }
 
 /* ---------- capstone: heat story ---------- */
-const RAMP = { heat: ["#ffe1d4", "#ff4a1c", "#6e1200"], cold: ["#dceafb", "#257de0", "#082a5c"], death: ["#ebe6f7", "#6a4ce2", "#24155f"] };
+// Sequential ramps for a dark page: dim = less, bright = more (Ensemble Ocean Blue, Indigo, and a neutral)
+const RAMP = { heat: ["#0d2250", "#1f6bff", "#8ff0ff"], cold: ["#1c1650", "#5940ff", "#cfc7ff"], death: ["#1c2130", "#7c8496", "#eef1f6"] };
 const LABEL = { heat: "Excess heat", cold: "Excess cold", death: "Death rate" };
 const UNIT = { heat: "excess heat (high estimate)", cold: "excess cold (high estimate)", death: "deaths per 1,000" };
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -298,7 +299,7 @@ function project(rows, W, H, pad = 10) {
       const pr = project(d.rows, W * 1.08, H * 1.02, 0), sc = Math.min(W, H) / 520;
       svg.innerHTML = [...d.rows].sort((a, b) => b.pop - a.pop).map(r => {
         const [x, y] = pr(r), t = Math.sqrt(val(r, "heat", "all")) / maxH;
-        return `<circle cx="${(x + W * 0.04).toFixed(1)}" cy="${(y - H * 0.0).toFixed(1)}" r="${((1.6 + Math.sqrt(r.pop / maxPop) * 16) * sc).toFixed(1)}" fill="#fff" fill-opacity="${(0.18 + t * 0.82).toFixed(2)}" stroke="#ff4a1c" stroke-width="1"/>`;
+        return `<circle cx="${(x + W * 0.04).toFixed(1)}" cy="${(y - H * 0.0).toFixed(1)}" r="${((1.6 + Math.sqrt(r.pop / maxPop) * 16) * sc).toFixed(1)}" fill="${ramp("heat", 0.35 + t * 0.65)}" fill-opacity="${(0.45 + t * 0.55).toFixed(2)}" stroke="#040508" stroke-width="0.8"/>`;
       }).join("");
     };
     new ResizeObserver(draw).observe(svg);
@@ -336,7 +337,7 @@ function heatStory(s, el) {
         const W = svg.clientWidth, H = svg.clientHeight, pr = project(d.rows, W, H, 6), R = svg.dataset.r, sc = Math.min(W, H) / 300;
         svg.innerHTML = [...d.rows].sort((a, b) => (a.region === R) - (b.region === R) || b.pop - a.pop).map(r => {
           const [x, y] = pr(r), on = r.region === R;
-          return `<circle data-k="${d.rows.indexOf(r)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((on ? 1.6 : 1.2) + (on ? Math.sqrt(r.pop / maxPop) * 11 * sc : 0)).toFixed(1)}" fill="${on ? "#ff4a1c" : "var(--line)"}" fill-opacity="${on ? .8 : 1}" stroke="var(--bg)" stroke-width="${on ? 1 : 0}"/>`;
+          return `<circle data-k="${d.rows.indexOf(r)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((on ? 1.6 : 1.2) + (on ? Math.sqrt(r.pop / maxPop) * 11 * sc : 0)).toFixed(1)}" fill="${on ? "#00d4ff" : "var(--line)"}" fill-opacity="${on ? .8 : 1}" stroke="var(--bg)" stroke-width="${on ? 1 : 0}"/>`;
         }).join("");
       });
       ro = new ResizeObserver(draw); ro.observe(stage); draw();
@@ -366,8 +367,8 @@ function heatStory(s, el) {
     },
     grid() {
       const top = d.rows.map(r => ({ r, v: val(r, st.metric, "all") })).sort((a, b) => b.v - a.v).slice(0, 12), max = Math.max(...top.flatMap(t => t.r[st.metric]));
-      stage.innerHTML = `<div class="scroll"><table class="grid"><thead><tr><th>City</th>${d.ages.map(a => `<th style="text-align:right">${esc(a)}</th>`).join("")}</tr></thead><tbody>${top.map(({ r }) => `<tr><td class="c">${esc(r.city)} <span class="small">${esc(r.country)}</span></td>${r[st.metric].map((v, a) => { const t = Math.sqrt(v / max); return `<td data-tip="${esc(`<b>${esc(r.city)}</b>, ages ${esc(d.ages[a])}<br>${LABEL[st.metric]}: ${fmt(v, 2)}`)}" style="background:${ramp(st.metric, t)};color:${t > .62 ? "#fff" : "#141414"}">${fmt(v, v < 10 ? 2 : 0)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
-        <p class="small">The 12 cities with the most ${UNIT[st.metric]}, split by age group. Darker cells mean more.</p>`;
+      stage.innerHTML = `<div class="scroll"><table class="grid"><thead><tr><th>City</th>${d.ages.map(a => `<th style="text-align:right">${esc(a)}</th>`).join("")}</tr></thead><tbody>${top.map(({ r }) => `<tr><td class="c">${esc(r.city)} <span class="small">${esc(r.country)}</span></td>${r[st.metric].map((v, a) => { const t = Math.sqrt(v / max); return `<td data-tip="${esc(`<b>${esc(r.city)}</b>, ages ${esc(d.ages[a])}<br>${LABEL[st.metric]}: ${fmt(v, 2)}`)}" style="background:${ramp(st.metric, t)};color:${t > .7 ? "#000" : "#fff"}">${fmt(v, v < 10 ? 2 : 0)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="small">The 12 cities with the most ${UNIT[st.metric]}, split by age group. Brighter cells mean more.</p>`;
     },
   };
   const paint = () => {

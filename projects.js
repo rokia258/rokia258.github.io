@@ -46,7 +46,7 @@ window.SITE = {
       name: "Ensemble",
       icon: "files/ensemble-icon.png",
       summary:
-        "A black-and-blue music app for the Mac. It keeps all your songs in one Spotify-style library, organizes them into playlists, posts them to beat and distribution sites, and checks them for samples.",
+        "The premier music producer app for Mac. It keeps all your songs in one Spotify-style library, organizes them into playlists, posts them to beat and distribution sites, and checks them for samples.",
       features: [
         "Music library with AI-generated creative names, BPM, duration, notes and drag-and-drop playlists",
         "Cover art auto-cropped to the 3000 × 3000 size Spotify asks for",
