@@ -19,9 +19,10 @@
 window.SITE = {
   profile: {
     name: "Ryan MacDonald",
+    photo: "",       // e.g. "files/ryan.jpg" (shown in a circle next to your name)
     roles: ["Data Analyst", "Operations Leader", "App Builder"],
     intro:
-      "I turn messy public data into clear stories that people can act on, using Excel, Python and Tableau. Below are projects you can explore right here: open the data, run through the charts and read the code.",
+      "I turn messy public data into clear stories that people can act on, using Excel, Python and Tableau. Below are projects you can explore right here: open the data, run through the charts and explore. As a bonus, find my premier music app 'Ensemble' below for download, along with my music ready for listening.",
     email: "riemack@gmail.com",
     phone: "(+1) 781-775-8980",
     location: "Brookline, MA, USA",
@@ -34,7 +35,7 @@ window.SITE = {
       "Linear regression", "Data visualization", "Matplotlib", "Seaborn", "Plotly",
       "Data cleaning", "Generative AI", "Data governance", "Data Analysis Expressions (DAX)",
       "Data storytelling", "Data modeling", "Machine learning", "APIs", "Web scraping",
-      "Sentiment analysis",
+      "Sentiment analysis", "Claude Code", "Ableton",
     ],
   },
 
@@ -54,7 +55,7 @@ window.SITE = {
       ],
       tools: ["Swift", "SwiftUI", "macOS 14+"],
       url: "https://github.com/rymacd-projects/Ensemble",
-      linkLabel: "View on GitHub",
+      linkLabel: "Download on GitHub",
     },
   ],
 
