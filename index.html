@@ -44,8 +44,8 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-bottom:1px solid var(--line)}
 .hero .copy{container-type:inline-size;padding:clamp(32px,6vw,88px) max(5vw,16px);padding-right:clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
 .hero h1{font-size:clamp(40px,12.5cqi,96px);line-height:.92;letter-spacing:-.01em}
-.namerow{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
-#photo{flex:none;width:clamp(72px,8vw,104px);height:clamp(72px,8vw,104px);border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ver)}
+.namerow{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,2vw,24px)}
+#photo{flex:none;width:clamp(72px,8vw,104px);height:clamp(72px,8vw,104px);border-radius:50%;object-fit:cover;box-shadow:0 2px 12px rgba(0,0,0,.14)}
 .hero .role{font:600 clamp(22px,2.4vw,30px)/1.15 "Sofia Sans Condensed",sans-serif;color:var(--ver-ink);margin:14px 0 0}
 .hero .role span{white-space:nowrap}.hero .role span:not(:last-child)::after{content:"·";margin:0 .2em 0 .45em;color:var(--mute)}
 .contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:16px}
@@ -229,7 +229,7 @@ figure{margin:0}figure img{max-width:100%;border-radius:12px;border:1px solid va
 <main id="top">
   <section class="hero">
     <div class="copy">
-      <div><div class="namerow"><img id="photo" alt="" hidden><h1 id="name"></h1></div>
+      <div><div class="namerow"><h1 id="name"></h1><img id="photo" alt="" hidden></div>
       <p class="role" id="role"></p></div>
       <p id="intro"></p>
       <dl class="contact" id="contact"></dl>
