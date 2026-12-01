@@ -109,9 +109,9 @@ if (sp) $("#musicbox").innerHTML = `<div class="spot"><iframe title="Spotify pla
 else $("#music").hidden = true;
 
 /* ---------- nav: hide tabs with no content, mark the section in view ---------- */
-document.querySelectorAll(".nav nav a").forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t && t.hidden) a.hidden = true; });
+document.querySelectorAll('.nav nav a[href^="#"]').forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t && t.hidden) a.hidden = true; });
 {
-  const navLinks = [...document.querySelectorAll(".nav nav a")];
+  const navLinks = [...document.querySelectorAll('.nav nav a[href^="#"]')];
   const mark = () => {
     const y = scrollY + 120; let cur = navLinks[0];
     for (const a of navLinks) { const t = document.querySelector(a.getAttribute("href")); if (t && !t.hidden && t.offsetTop <= y) cur = a; }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé | Ryan MacDonald</title>
+<meta name="description" content="Résumé of Ryan MacDonald: data analyst, operations leader and app builder in Brookline, MA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261130221433">
+<style>
+/* Résumé page: same palette and type as the home page (styles.css) */
+.rhead{border-bottom:1px solid var(--line)}
+.rhead .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between}
+.rhead h1{font-size:clamp(44px,7vw,80px)}
+.rhead .role{font:600 clamp(20px,2.2vw,26px)/1.2 "Sofia Sans Condensed",sans-serif;color:var(--cyan);margin:10px 0 0}
+.rhead .role span{white-space:nowrap}.rhead .role span:not(:last-child)::after{content:"·";margin:0 .2em 0 .45em;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;color:var(--mute);font-size:15px}
+.meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.meta a:hover{border-color:var(--cyan)}
+.rbody{display:grid;gap:clamp(36px,5vw,56px)}
+.rsec>h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.job{padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.job+.job{margin-top:14px}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;align-items:baseline}
+.jhead h3{font-size:26px}.jhead h3 span{color:var(--cyan)}
+.jhead .when{color:var(--mute);font-size:15px;white-space:nowrap}
+.job h4{margin:18px 0 6px;font-size:16px;color:var(--cyan)}
+.job ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;max-width:76em}
+.job li::marker{color:var(--ver)}
+.job h4+ul{margin-top:0}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:14px;font-weight:500}
+.sub{font-size:18px;margin:0 0 12px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.edu div{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.edu h3{font-size:24px}.edu .when{color:var(--mute);font-size:15px;margin:4px 0 8px}.edu p{margin:0}
+@media print{.nav,.foot,.btn{display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <nav aria-label="Main" class="scroll">
+    <a href="index.html#top" class="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg></a>
+    <a href="index.html#projects"><span class="long">Data&nbsp;</span>Projects</a>
+    <a href="index.html#certification">Certification</a>
+    <a href="index.html#apps">Apps</a>
+    <a href="index.html#music">Music</a>
+    <a href="resume.html" aria-current="true">Resume</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <section class="band rhead"><div class="wrap">
+    <div>
+      <h1>Ryan MacDonald</h1>
+      <p class="role"><span>Data Analyst</span> <span>Operations Leader</span> <span>App Builder</span></p>
+      <div class="meta"><span>Brookline, MA</span><a href="tel:+17817758980">781-775-8980</a><a href="mailto:riemack@gmail.com">riemack@gmail.com</a></div>
+    </div>
+    <a class="btn" href="files/Ryan_MacDonald_Resume.pdf" download>Download PDF</a>
+  </div></section>
+
+  <div class="band"><div class="wrap rbody">
+
+    <section class="rsec" aria-labelledby="exp">
+      <h2 id="exp">Professional Experience</h2>
+
+      <article class="job">
+        <div class="jhead"><h3>Raya <span>| Senior Community Manager</span></h3><span class="when">Brookline, MA · 2019 – 2026</span></div>
+
+        <h4>Support Operations &amp; Data-Driven Solutions</h4>
+        <ul>
+          <li>Founded the Support function and established scalable operations as the product grew from inception to a 900% increase in paying members, while also serving as the team lead, providing onboarding and training for new hires during a rapid growth stage</li>
+          <li>Designed our Zendesk system from scratch, providing dedicated concierge-level support to maximize customer potential and reach demanding ARPU goals, delivering weekly ticketing volume and data reports to our VP of Product</li>
+          <li>Implemented an SLA framework by analyzing a specific pool of member issues, which defined priority tiers that reduced top-priority first reply time from one hour to five minutes, a 92% improvement, achieving our CEO mandated KPI</li>
+          <li>Product owner of refund capabilities and policies using PayPal, Stripe, and Apple payment systems, working alongside our engineering team, gaining approval from our COO for international deployment, setting the company standard which is still in company-wide use</li>
+          <li>Identified and tracked elusive customer activation issues, including Apple payment failures, along with international phone authentication errors via Twilio, and built solutions through cross-functional collaboration with Product, Engineering, and QA teams, leading to 10% monthly growth and 93% user retention</li>
+          <li>Acted as the lead stakeholder for Support team feedback for 14 teammates, prioritizing workflow bugs and inefficiencies into actionable engineering requests, building a Notion project board tracking urgent blockers and items for yearly roadmapping, boosting focus time on customer success and saving over 2,000 hours a year for our engineering team to focus on product scaling</li>
+        </ul>
+
+        <h4>Process &amp; Escalation Management</h4>
+        <ul>
+          <li>Owned the rebuild of Support team documentation in Notion, authoring 60 escalation and process documents, establishing a scalable knowledge base that met organizational quality assurance standards</li>
+          <li>Launched ChatGPT implementation and ongoing optimization, training the agent on our foundational knowledge base, reducing the volume of issues escalated to leadership by 85%, allowing senior staff to focus on high-priority cases and teammates to respond to customers more swiftly and effectively</li>
+          <li>Led our CRM redesign and beta-testing, aligning Support and Engineering on client backend properties and team priorities, leading to a reduction in agent search time by 95%, saving 32 minutes a day, driving a 16% reduction in average customer resolution time</li>
+          <li>Designed bug escalation reports and go-to-market schedules to prioritize customer issues, loop in key stakeholders, and establish a timeline to determine when fixes would be published to the App Store for all customers affected by payment and app access issues</li>
+        </ul>
+
+        <h4>Crisis Management &amp; Data Privacy Compliance</h4>
+        <ul>
+          <li>Acted as the central operations point during a business-critical payment outage, managing a spreadsheet of all affected members and coordinating across C-level, technical, and product teams to stabilize operations, allowing our company to recover idle revenue without losing a single customer</li>
+          <li>Delivered twice-daily Excel reports for the duration of the payment incident, seven days a week, for the Director of Community’s update to our CEO</li>
+          <li>Partnered with the Legal department to write GDPR/CCPA-compliant response macros and risk-mitigating copy to protect our business and user PII, alleviating risks and ensuring member trust and safety, while also identifying areas for data compliance improvements</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="jhead"><h3>WAV Media (Naver Corp.) <span>| Client Success Specialist</span></h3><span class="when">Los Angeles, CA · 2017 – 2019</span></div>
+        <ul>
+          <li>Oversaw end-to-end risk management, including escalation and coordination with national law enforcement, helping protect our user base, as well as citizens in public life</li>
+          <li>Wrote over 300 help center articles, managing our SDK for publishing and improvements weekly</li>
+          <li>Authored contracts for artist activations, outlining our needs to optimize social media CTA’s and market our product to new audiences</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="jhead"><h3>Arborjet <span>| Strategic Marketing Manager</span></h3><span class="when">Woburn, MA · 2012 – 2016</span></div>
+        <ul>
+          <li>Managed our entire Salesforce database, supplying eight regional sales representatives with insights from email data analysis, delivering hands-on customer service to our highest-performing clients, allowing demanding revenue goals to be met</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="rsec" aria-labelledby="tools">
+      <h2 id="tools">Tools &amp; Skills</h2>
+      <ul class="tags">
+        <li>Zendesk</li><li>Python</li><li>SQL</li><li>Postgres</li><li>MongoDB</li><li>Excel</li><li>Salesforce</li><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Tableau</li><li>PowerBI</li><li>Twilio</li><li>Mixpanel</li><li>Plaid</li><li>Stripe</li><li>PayPal</li><li>Jira</li><li>Notion</li><li>Slack</li><li>Kibana</li><li>Trello</li><li>GSuite</li><li>iBoss</li><li>AWS VPN</li><li>Okta</li><li>1Password</li><li>Xcode</li>
+      </ul>
+    </section>
+
+    <section class="rsec" aria-labelledby="core">
+      <h2 id="core">Core Competencies</h2>
+      <ul class="tags">
+        <li>Support Operations</li><li>Customer Success</li><li>Customer Relationship Management</li><li>Quality Assurance</li><li>On-Call Specialist</li><li>Process Design</li><li>Reporting &amp; Data Analysis</li><li>Escalation &amp; Incident Management</li><li>Trust &amp; Safety</li><li>SLA Management</li><li>Cross-Functional Collaboration</li><li>Knowledge Base Management</li><li>Data Compliance</li><li>AI Implementation</li><li>Team Leadership</li>
+      </ul>
+    </section>
+
+    <section class="rsec" aria-labelledby="edu">
+      <h2 id="edu">Education</h2>
+      <div class="edu">
+        <div><h3>Syracuse University</h3><p class="when">Class of 2016</p><p>B.A. Psychology · English Minor · Music Industry Minor</p></div>
+        <div><h3>General Assembly</h3><p class="when">Credential verified 2025</p><p>Certificate in Data Analytics</p></div>
+      </div>
+    </section>
+
+  </div></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© <span id="yr">2026</span> Ryan MacDonald</span><a class="btn" href="files/Ryan_MacDonald_Resume.pdf" download>Download PDF</a><a href="#top" class="totop">Back to top ↑</a></div></footer>
+<script>{ document.getElementById("yr").textContent = new Date().getFullYear(); }</script>
+</body>
+</html>
