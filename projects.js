@@ -19,6 +19,7 @@
 window.SITE = {
   profile: {
     name: "Ryan MacDonald",
+    pageTitle: "Ryan MacDonald | Data Analyst Operations Leader App Builder", // the title on the browser tab
     photo: "files/ryan.jpg", // e.g. "files/ryan.jpg" (shown in a circle next to your name)
     roles: ["Data Analyst", "Operations Leader", "App Builder"],
     intro:
@@ -35,7 +36,7 @@ window.SITE = {
       "Linear regression", "Data visualization", "Matplotlib", "Seaborn", "Plotly",
       "Data cleaning", "Generative AI", "Data governance", "Data Analysis Expressions (DAX)",
       "Data storytelling", "Data modeling", "Machine learning", "APIs", "Web scraping",
-      "Sentiment analysis", "Claude Code", "Ableton",
+      "Sentiment analysis", "Claude Code", "CRMs", "Kibana", "ChatGPT",
     ],
   },
 
