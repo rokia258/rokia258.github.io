@@ -373,13 +373,13 @@ function heatStory(s, el) {
 
   const views = {
     regions() {
-      const maxPop = Math.max(...d.rows.map(r => r.pop));
-      stage.innerHTML = `<div class="multi">${REGIONS.map(R => { const rs = d.rows.filter(r => r.region === R); return `<div><h4>${R}</h4><small>${rs.length} cities · ${fmt(rs.reduce((a, r) => a + r.pop, 0) / 1e6, 1)}M people</small><div class="fig"><svg data-r="${R}"></svg></div></div>`; }).join("")}</div>`;
+      const maxPop = Math.max(...d.rows.map(r => r.pop)), vs = d.rows.map(r => val(r, st.metric, st.age)), vmax = Math.max(...vs);
+      stage.innerHTML = `<div class="multi">${REGIONS.map(R => { const rs = d.rows.filter(r => r.region === R); return `<div><h4>${R}</h4><small>${rs.length} cities · ${fmt(rs.reduce((a, r) => a + r.pop, 0) / 1e6, 1)}M people</small><div class="fig"><svg data-r="${R}"></svg></div></div>`; }).join("")}</div>${legend(st.metric, vmax)}`;
       const draw = () => stage.querySelectorAll("svg").forEach(svg => {
         const W = svg.clientWidth, H = svg.clientHeight, pr = project(d.rows, W, H, 6), R = svg.dataset.r, sc = Math.min(W, H) / 300;
         svg.innerHTML = [...d.rows].sort((a, b) => (a.region === R) - (b.region === R) || b.pop - a.pop).map(r => {
           const [x, y] = pr(r), on = r.region === R;
-          return `<circle data-k="${d.rows.indexOf(r)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((on ? 1.6 : 1.2) + (on ? Math.sqrt(r.pop / maxPop) * 11 * sc : 0)).toFixed(1)}" fill="${on ? "#00d4ff" : "var(--line)"}" fill-opacity="${on ? .8 : 1}" stroke="var(--bg)" stroke-width="${on ? 1 : 0}"/>`;
+          return `<circle data-k="${d.rows.indexOf(r)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((on ? 1.6 : 1.2) + (on ? Math.sqrt(r.pop / maxPop) * 11 * sc : 0)).toFixed(1)}" fill="${on ? ramp(st.metric, 0.3 + 0.7 * Math.sqrt(vs[d.rows.indexOf(r)] / vmax)) : "#232833"}" fill-opacity="${on ? .9 : 1}" stroke="var(--bg)" stroke-width="${on ? 1 : 0}"/>`;
         }).join("");
       });
       ro = new ResizeObserver(draw); ro.observe(stage); draw();
@@ -418,7 +418,7 @@ function heatStory(s, el) {
     el.querySelectorAll("[data-metric]").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === st.metric));
     el.querySelectorAll("[data-s]").forEach(b => +b.dataset.s === st.i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
     $(".cap", el).textContent = steps[st.i]?.caption || "";
-    sel.disabled = ["regions", "regionbars", "grid"].includes(st.view);
+    sel.disabled = ["regionbars", "grid"].includes(st.view);
     const [pv, nx] = el.querySelectorAll(".pager button"); pv.disabled = st.i === 0; nx.disabled = st.i === steps.length - 1;
     views[st.view]();
   };
