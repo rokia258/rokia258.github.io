@@ -19,7 +19,7 @@
 window.SITE = {
   profile: {
     name: "Ryan MacDonald",
-    pageTitle: "Ryan MacDonald | Data Analyst Operations Leader App Builder", // the title on the browser tab
+    pageTitle: "Ryan MacDonald Portfolio", // the title on the browser tab
     photo: "files/ryan.jpg", // e.g. "files/ryan.jpg" (shown in a circle next to your name)
     roles: ["Data Analyst", "Operations Leader", "App Builder"],
     intro:
