@@ -67,7 +67,7 @@ window.SITE = {
   apps: [
     {
       name: "Ensemble",
-      icon: "files/ensemble-icon.png",
+      icon: "files/ensemble-icon.png?v=1796094483",
       summary:
         "The premier music producer app for Mac. It keeps all your songs in one Spotify-style library, organizes them into playlists, posts them to beat and distribution sites, and checks them for samples.",
       features: [
