@@ -1,6 +1,22 @@
 /* Shared by every page: contact details with copy icons, hover descriptions, and outside links in new tabs.
    You normally don't need to edit this file. */
 const SH = (() => {
+  /* a refresh always starts at the top of the page */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const navType = (performance.getEntriesByType?.("navigation")[0] || {}).type;
+  if (navType === "reload") {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    const top = () => scrollTo(0, 0);
+    top(); addEventListener("DOMContentLoaded", top); addEventListener("load", () => setTimeout(top, 0));
+  }
+  /* header tabs and "Back to top" scroll on this page without changing the web address */
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = a.getAttribute("href").slice(1), t = id ? document.getElementById(id) : null;
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const COPYICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
   const CHECKICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
